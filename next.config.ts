@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  typedRoutes: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -13,6 +14,6 @@ const nextConfig: NextConfig = {
       },
     },
   },
-};
+} satisfies NextConfig;
 
 export default nextConfig;
