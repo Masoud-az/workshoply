@@ -1,0 +1,4 @@
+BEGIN;
+GRANT USAGE ON SCHEMA app TO workshop_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE app.workshops TO workshop_app;
+COMMIT;

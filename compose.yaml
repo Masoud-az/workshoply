@@ -1,0 +1,23 @@
+name: workshoply
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: workshoply
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run pnpm env:init first}
+      MIGRATION_PASSWORD: ${MIGRATION_PASSWORD:?Run pnpm env:init first}
+      APP_PASSWORD: ${APP_PASSWORD:?Run pnpm env:init first}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./infra/postgres/10-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+volumes:
+  pgdata:
