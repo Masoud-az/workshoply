@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import { ReactNode } from "react";
 import { Providers } from "./providers";
 import { SiteHeader } from "@/components/layout/site-header";
+import "./globals.css";
 
 const vazirmatn = localFont({
   src: "./fonts/Vazirmatn.woff2",
@@ -20,7 +21,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="fa" className={vazirmatn.variable} suppressHydrationWarning>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={vazirmatn.variable}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh bg-background font-sans text-foreground antialiased">
         <Providers>
           <a

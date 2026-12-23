@@ -1,0 +1,1 @@
+ALTER TABLE "app"."workshops" ALTER COLUMN "description" SET NOT NULL;

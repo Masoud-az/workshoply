@@ -1,40 +1,33 @@
 import { Badge } from "@/components/ui/badge";
+import { CatalogLoading } from "@/features/workshops/components/catalog-loading";
 import { WorkshopCatalog } from "@/features/workshops/components/workshop-catalog";
-import { demoWorkshops } from "@/features/workshops/data/demo-workshops";
+import { listPublicWorkshop } from "@/features/workshops/server/public-queries";
+import { Suspense } from "react";
+
+async function PublishedCatalog() {
+  const workshops = await listPublicWorkshop();
+
+  if (workshops.length === 0) return <p>هنوز کارگاهی منتشر نشده است</p>;
+
+  return <WorkshopCatalog workshops={workshops} />;
+}
+
 export default function HomePage() {
   return (
-    <div className="flex flex-col gap-10">
-      <section
-        aria-labelledby="intro-title"
-        className="flex max-w-2xl flex-col items-start gap-4"
-      >
-        <Badge variant="secondary">یادگیری با ساختن</Badge>
-        <h1
-          id="intro-title"
-          className="text-3xl font-bold leading-tight sm:text-4xl"
-        >
-          یک مهارت تازه، یک کارگاه کاربردی
-        </h1>
-        <p className="text-muted-foreground leading-8">
-          کارگاه‌های کوتاه برای تمرین توسعه وب؛ موضوع دلخواهت را پیدا کن و قدم
-          بعدی را با یک تمرین واقعی بردار.
+    <div className="space-y-8">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-bold">کاتالوگ کارگاه‌یار</h1>
+        <p className="text-muted-foreground">
+          برنامه، سطح و جزئیات هر کارگاه را ببینید.
         </p>
-        <a
-          href="#workshops"
-          className="text-sm font-medium text-primary underline underline-offset-4"
-        >
-          دیدن کارگاه‌ها
-        </a>
-      </section>
-      <section
-        id="workshops"
-        aria-labelledby="workshops-title"
-        className="flex scroll-mt-6 flex-col gap-5"
-      >
-        <h2 id="workshops-title" className="text-xl font-semibold">
-          کارگاه‌های پیش رو
+      </header>
+      <section aria-labelledby="workshops-heading" className="space-y-4">
+        <h2 id="workshops-heading" className="text-xl font-semibold">
+          کارگاه‌های منتشرشده
         </h2>
-        <WorkshopCatalog workshops={demoWorkshops} />
+        <Suspense fallback={<CatalogLoading />}>
+          <PublishedCatalog />
+        </Suspense>
       </section>
     </div>
   );
