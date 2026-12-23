@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Workshop } from "../types/workshop";
+import type { Workshop } from "../types/workshop";
 import {
   Card,
   CardContent,
@@ -10,6 +10,8 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { FavoriteButton } from "./favorite-button";
+import Link from "next/link";
+import { Route } from "next";
 
 const numberFormatter = new Intl.NumberFormat("fa-IR");
 
@@ -27,19 +29,28 @@ export function WorkshopCard({ workshop }: Readonly<{ workshop: Workshop }>) {
       <CardHeader>
         <Badge variant="secondary">{workshop.category}</Badge>
         <CardTitle>
-          <h3>{workshop.title}</h3>
+          <h3>
+            <Link
+              href={`/workshops/${workshop.slug}` as Route}
+              className="underline-offset-4 hover:underline"
+            >
+              {workshop.title}
+            </Link>
+          </h3>
         </CardTitle>
-        <CardDescription>{workshop.summary}</CardDescription>
+        <CardDescription className="line-clamp-3">
+          {workshop.summary}
+        </CardDescription>
       </CardHeader>
       <CardContent>
-        <dl>
-          <div className="grid grid-cols-2 gap-3 text-sm">
+        <dl className="grid grid-cols-2 gap-3 text-sm">
+          <div>
             <dt className="text-muted-foreground">سطح</dt>
             <dd>{workshop.level}</dd>
           </div>
           <div>
             <dt className="text-muted-foreground">مدت</dt>
-            <dd>{workshop.durationHours}</dd>
+            <dd>{numberFormatter.format(workshop.durationHours)} ساعت</dd>
           </div>
         </dl>
       </CardContent>

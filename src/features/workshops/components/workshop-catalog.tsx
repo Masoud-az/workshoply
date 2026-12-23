@@ -8,6 +8,7 @@ export function WorkshopCatalog({ workshops }: WorkshopCatalogProps) {
     <ul
       aria-label="فهرست کارگاه‌ها"
       className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+    
     >
       {workshops.map((workshop) => (
         <li key={workshop.id}>
