@@ -10,6 +10,7 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
+import { workshopDocument } from "../search/persian-text";
 
 export const appSchema = pgSchema("app");
 
@@ -77,6 +78,9 @@ export const workshops = appSchema.table(
       "workshops_available_range",
       sql`${table.available} between 0 and ${table.capacity}`,
     ),
+    index("workshops_search_gin")
+      .using("gin", workshopDocument(table))
+      .where(sql`${table.published} = true`),
     index("workshops_public_schedule_idx")
       .on(table.startsAt, table.id)
       .where(sql`${table.published} = true`),
